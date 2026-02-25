@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luo bo Ren — AI 作品集</title>
+  <style>
+    :root {
+      --neon-blue: #00d4ff;
+      --neon-purple: #b44fff;
+      --neon-pink: #ff4fa3;
+      --bg-dark: #050510;
+      --card-bg: rgba(10, 10, 30, 0.75);
+      --card-border: rgba(0, 212, 255, 0.2);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg-dark);
+      color: #e0e0ff;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    #vanta-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .content {
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    /* ── Header ── */
+    header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 80px 0 60px;
+      text-align: center;
+    }
+
+    .avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 32px;
+      box-shadow: 0 0 30px rgba(0,212,255,0.5), 0 0 70px rgba(180,79,255,0.3);
+      border: 2px solid rgba(0,212,255,0.5);
+      overflow: hidden;
+      animation: avatarPulse 3s ease-in-out infinite;
+    }
+
+    @keyframes avatarPulse {
+      0%, 100% { box-shadow: 0 0 30px rgba(0,212,255,0.5), 0 0 70px rgba(180,79,255,0.3); }
+      50%       { box-shadow: 0 0 50px rgba(0,212,255,0.8), 0 0 100px rgba(180,79,255,0.5); }
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    /* 霓虹渐变标题 */
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.8rem);
+      font-weight: 900;
+      letter-spacing: 3px;
+      background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple), var(--neon-pink), var(--neon-blue));
+      background-size: 300% 100%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: gradientShift 4s linear infinite;
+      position: relative;
+    }
+
+    /* Glitch 故障特效 */
+    h1::before,
+    h1::after {
+      content: attr(data-text);
+      position: absolute;
+      left: 0; top: 0;
+      width: 100%;
+      background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple), var(--neon-pink), var(--neon-blue));
+      background-size: 300% 100%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: gradientShift 4s linear infinite;
+    }
+    h1::before {
+      clip-path: polygon(0 20%, 100% 20%, 100% 40%, 0 40%);
+      transform: translateX(-3px);
+      animation: gradientShift 4s linear infinite, glitch1 5s infinite;
+      opacity: 0.7;
+    }
+    h1::after {
+      clip-path: polygon(0 60%, 100% 60%, 100% 80%, 0 80%);
+      transform: translateX(3px);
+      animation: gradientShift 4s linear infinite, glitch2 5s infinite;
+      opacity: 0.7;
+    }
+
+    @keyframes gradientShift {
+      0%   { background-position: 0% 50%; }
+      100% { background-position: 300% 50%; }
+    }
+    @keyframes glitch1 {
+      0%,90%,100% { transform: translateX(0); opacity: 0; }
+      92%          { transform: translateX(-4px); opacity: 0.7; }
+      94%          { transform: translateX(4px); opacity: 0.7; }
+      96%          { transform: translateX(0); opacity: 0; }
+    }
+    @keyframes glitch2 {
+      0%,85%,100% { transform: translateX(0); opacity: 0; }
+      87%          { transform: translateX(4px); opacity: 0.7; }
+      89%          { transform: translateX(-4px); opacity: 0.7; }
+      91%          { transform: translateX(0); opacity: 0; }
+    }
+
+    .subtitle {
+      margin-top: 16px;
+      font-size: 1.15rem;
+      color: rgba(200,200,255,0.75);
+      letter-spacing: 1px;
+    }
+
+    .tag-line {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: var(--neon-blue);
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      opacity: 0.8;
+    }
+
+    /* ── Section ── */
+    .section-label {
+      text-align: center;
+      font-size: 0.8rem;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--neon-purple);
+      margin-bottom: 12px;
+      opacity: 0.8;
+    }
+
+    .section-heading {
+      text-align: center;
+      font-size: clamp(1.3rem, 3vw, 1.8rem);
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 40px;
+      position: relative;
+    }
+
+    .section-heading::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple));
+      margin: 12px auto 0;
+      border-radius: 2px;
+    }
+
+    /* ── Cards grid ── */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    @media (max-width: 860px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 540px) {
+      .grid { grid-template-columns: 1fr; }
+      header { padding: 60px 0 40px; }
+      h1 { letter-spacing: 1px; }
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 32px 24px 28px;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* 卡片顶部光条 */
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--neon-blue), var(--neon-purple), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .card:hover::before { opacity: 1; }
+
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(0,212,255,0.5);
+      box-shadow:
+        0 0 20px rgba(0,212,255,0.3),
+        0 0 60px rgba(180,79,255,0.15),
+        0 24px 48px rgba(0,0,0,0.5);
+    }
+
+    .card-icon {
+      font-size: 2.6rem;
+      line-height: 1;
+    }
+
+    .card-name {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 0.5px;
+    }
+
+    .card-desc {
+      font-size: 0.87rem;
+      color: rgba(200,200,255,0.6);
+      line-height: 1.65;
+      flex: 1;
+    }
+
+    .card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: var(--neon-blue);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      opacity: 0.75;
+      transition: opacity 0.2s, gap 0.2s;
+    }
+
+    .card:hover .card-link {
+      opacity: 1;
+      gap: 10px;
+    }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 48px 0 0;
+      font-size: 0.78rem;
+      color: rgba(150,150,200,0.35);
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+<body>
+
+<div id="vanta-bg"></div>
+
+<div class="content">
+  <header>
+    <div class="avatar">
+      <!-- 有头像图时替换为：<img src="avatar.png" alt="Luo bo Ren" /> -->
+      L
+    </div>
+    <h1 data-text="Luo bo Ren's AI Portfolio">Luo bo Ren's AI Portfolio</h1>
+    <p class="subtitle">欢迎和我一起玩 AI</p>
+    <p class="tag-line">AI · Games · Creativity</p>
+  </header>
+
+  <p class="section-label">✦ AI 作品 ✦</p>
+  <h2 class="section-heading">我的 AI 游戏</h2>
+
+  <div class="grid">
+
+    <a class="card" href="https://crazy-eight-lyart.vercel.app/" target="_blank" rel="noopener">
+      <div class="card-icon">🃏</div>
+      <div class="card-name">卡牌游戏</div>
+      <div class="card-desc">策略卡牌对战，AI 生成卡组与对手逻辑，每局都有新挑战。</div>
+      <div class="card-link">Play →</div>
+    </a>
+
+    <a class="card" href="https://crazy-eight-gore.vercel.app/" target="_blank" rel="noopener">
+      <div class="card-icon">🔢</div>
+      <div class="card-name">数块消除</div>
+      <div class="card-desc">数字合并益智游戏，考验逻辑与规划能力，简单上手难以放下。</div>
+      <div class="card-link">Play →</div>
+    </a>
+
+    <a class="card" href="https://piane.vercel.app/" target="_blank" rel="noopener">
+      <div class="card-icon">🌟</div>
+      <div class="card-name">新星防御</div>
+      <div class="card-desc">塔防策略游戏，AI 动态调整敌人路线，每波进攻都充满变数。</div>
+      <div class="card-link">Play →</div>
+    </a>
+
+    <a class="card" href="https://coler-pi.vercel.app/" target="_blank" rel="noopener">
+      <div class="card-icon">🎨</div>
+      <div class="card-name">色彩敏感度</div>
+      <div class="card-desc">测试你的色彩感知极限，微妙的色差挑战，训练视觉敏锐度。</div>
+      <div class="card-link">Play →</div>
+    </a>
+
+    <a class="card" href="https://defense-sigma.vercel.app/" target="_blank" rel="noopener">
+      <div class="card-icon">🛡️</div>
+      <div class="card-name">新星塔防</div>
+      <div class="card-desc">升级版塔防体验，更多兵种与关卡，AI 辅助生成地图布局。</div>
+      <div class="card-link">Play →</div>
+    </a>
+
+  </div>
+
+  <footer>© 2026 Luo bo Ren · Powered by AI &amp; Creativity</footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.birds.min.js"></script>
+<script>
+  VANTA.BIRDS({
+    el: '#vanta-bg',
+    THREE: THREE,
+    mouseControls: true,
+    touchControls: true,
+    gyroControls: false,
+    minHeight: 200,
+    minWidth: 200,
+    scale: 1.0,
+    scaleMobile: 1.0,
+    backgroundColor: 0x050510,
+    color1: 0x00d4ff,
+    color2: 0xb44fff,
+    colorMode: 'lerp',
+    birdSize: 1.2,
+    wingSpan: 28,
+    speedLimit: 4,
+    separation: 60,
+    alignment: 50,
+    cohesion: 50,
+    quantity: 3
+  });
+</script>
+
+</body>
+</html>
